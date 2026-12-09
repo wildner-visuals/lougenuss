@@ -12,6 +12,7 @@
 <meta name="description" content="Lougenuss: Mit Herz gebackene Kuchen, mit Blüten geschmückt und mit Filzdetails zum Leben erweckt. Ein persönliches Kunstwerk für deinen Anlass.">
 <meta name="theme-color" content="#FBF6EE">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23EADBC6'/%3E%3Ctext x='50' y='62' font-size='42' text-anchor='middle' fill='%236B4F3A'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="bilder/stimmung-1.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -124,7 +125,59 @@
 .lightbox button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
 .gallery figure img{cursor:zoom-in}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---- Durchgang 1 (9. Dezember 2026): Bewegung, Bilder, Handy-Kopf ---- */
+.hero-img img{height:auto}
+picture{display:contents}
+header{transition:transform .3s ease-out, box-shadow .3s ease-out}
+header.schatten{box-shadow:0 6px 24px rgba(59,46,36,.08)}
+header.weg{transform:translateY(-100%)}
+nav a{position:relative;white-space:nowrap}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s ease-out}
+nav a:hover::after,nav a.aktiv::after{transform:scaleX(1)}
+nav a.aktiv{color:var(--red)}
+.btn{transition:transform .2s ease-out, box-shadow .2s ease-out, background .2s ease-out}
+.btn:hover{box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.btn:active{transform:scale(.96)}
+.btn.ghost:hover{background:rgba(251,246,238,.1)}
+@media (hover:none){.card:hover{transform:none;box-shadow:none}.gallery figure:hover img{transform:none}.btn:hover{transform:none}}
+.hero-img img{animation:hero-rein 1s cubic-bezier(.2,.8,.2,1) both}
+.hero-tag{animation:tag-rein .7s .5s cubic-bezier(.2,1.4,.4,1) both}
+.hero .wrap > div:first-child > *{animation:hoch .7s ease-out both}
+.hero .wrap > div:first-child > :nth-child(2){animation-delay:.08s}
+.hero .wrap > div:first-child > :nth-child(3){animation-delay:.16s}
+.hero .wrap > div:first-child > :nth-child(n+4){animation-delay:.24s}
+@keyframes hero-rein{from{opacity:0;transform:scale(1.04)}}
+@keyframes tag-rein{from{opacity:0;transform:translateY(12px) scale(.9)}}
+@keyframes hoch{from{opacity:0;transform:translateY(16px)}}
+.divider span{display:inline-block;animation:wiegen 6s ease-in-out infinite}
+.divider span:nth-child(2){animation-delay:-2s}.divider span:nth-child(3){animation-delay:-4s}
+@keyframes wiegen{50%{transform:rotate(25deg)}}
+.reveal{transition-delay:calc(var(--i,0) * 90ms)}
+.gallery figure{position:relative}
+.gallery figure::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(107,79,58,.12);pointer-events:none}
+/* Leuchtkasten mit Blättern */
+.lightbox{animation:lb-rein .25s ease-out;touch-action:pan-y}
+.lightbox img{animation:lb-bild .3s cubic-bezier(.2,.8,.2,1);user-select:none;-webkit-user-drag:none}
+.lightbox .lb-pfeil{top:50%;right:auto;transform:translateY(-50%);width:48px;height:48px;font-size:26px;line-height:1}
+.lightbox .lb-zurueck{left:12px}
+.lightbox .lb-vor{left:auto;right:12px}
+.lightbox .lb-zahl{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#F6E7DA;font-size:14px;letter-spacing:.1em}
+.lightbox button:hover{background:rgba(255,255,255,.28)}
+@keyframes lb-rein{from{opacity:0}}
+@keyframes lb-bild{from{opacity:0;transform:scale(.96)}}
+@media (max-width:860px){.hero-tag{left:12px}}
+@media (max-width:560px){
+  header .wrap{padding:12px 16px}
+  nav{display:flex;gap:14px}
+  nav a{margin-left:0;font-size:13px;letter-spacing:.02em}
+  .brand{font-size:22px}
+  section{padding:72px 0}
+  .hero .wrap{padding-top:48px;padding-bottom:64px;gap:40px}
+  .btn{padding:14px 26px}
+}
+@media (max-width:360px){nav a[href="#angebot"]{display:none}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -152,13 +205,13 @@
         <a class="btn ghost" href="#galerie">Ansehen</a>
       </div>
       <div class="hero-img">
-        <img src="bilder/stimmung-1.jpg" alt="Kuchen mit Blüten in Rot und Koralle, daneben eine handgefilzte Figur" width="800" height="1000">
+        <picture><source srcset="bilder/stimmung-1.webp" type="image/webp"><img src="bilder/stimmung-1.jpg" alt="Kuchen mit Blüten in Rot und Koralle, daneben eine handgefilzte Figur" width="800" height="1000" fetchpriority="high"></picture>
         <div class="hero-tag">Genuss, der bleibt</div>
       </div>
     </div>
   </div>
 
-  <div class="divider" aria-hidden="true">✿ ✿ ✿</div>
+  <div class="divider" aria-hidden="true"><span>✿</span> <span>✿</span> <span>✿</span></div>
 
   <section id="angebot">
     <div class="wrap">
@@ -188,7 +241,7 @@
 
   <section class="mood">
     <div class="mood-grid">
-      <img src="bilder/stimmung-6.jpg" alt="Kuchen mit Feigen und Wildblumen im warmen Abendlicht" loading="lazy" width="800" height="1000">
+      <picture><source srcset="bilder/stimmung-6.webp" type="image/webp"><img src="bilder/stimmung-6.jpg" alt="Kuchen mit Feigen und Wildblumen im warmen Abendlicht" loading="lazy" width="800" height="1000"></picture>
       <div class="mood-text reveal">
         <div class="eyebrow" style="color:var(--coral)">Stimmung</div>
         <h2>Ein Kuchen, der den <em>Raum</em> füllt.</h2>
@@ -205,14 +258,14 @@
         <h2>Zum Anschauen und Verlieben</h2>
       </div>
       <div class="gallery">
-        <figure class="reveal"><img src="bilder/stimmung-1.jpg" alt="Kuchen mit roten und korallenfarbenen Blüten, daneben eine Filzfigur" loading="lazy"></figure>
-        <figure class="reveal"><img src="bilder/stimmung-2.jpg" alt="Hände streuen essbare Blüten auf einen Biskuitkuchen" loading="lazy"></figure>
-        <figure class="reveal"><img src="bilder/stimmung-3.jpg" alt="Festlich gedeckter Tisch mit Kuchen und Filzdeko" loading="lazy"></figure>
-        <figure class="reveal"><img src="bilder/stimmung-4.jpg" alt="Cremige Glasur mit gepressten Blüten und Filzfasern" loading="lazy"></figure>
-        <figure class="reveal"><img src="bilder/stimmung-5.jpg" alt="Kuchen auf Holzständer mit Wildblumen in einer Vase" loading="lazy"></figure>
-        <figure class="reveal"><img src="bilder/stimmung-6.jpg" alt="Kuchen mit Feigen im warmen Abendlicht" loading="lazy"></figure>
-        <figure class="reveal"><img src="bilder/stimmung-7.jpg" alt="Kuchenstück mit Creme, Beeren und einer Blüte" loading="lazy"></figure>
-        <figure class="reveal"><img src="bilder/stimmung-8.jpg" alt="Halb angeschnittener Kuchen mit essbaren Blüten" loading="lazy"></figure>
+        <figure class="reveal"><picture><source srcset="bilder/stimmung-1.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-1.jpg" alt="Kuchen mit roten und korallenfarbenen Blüten, daneben eine Filzfigur" loading="lazy"></picture></figure>
+        <figure class="reveal"><picture><source srcset="bilder/stimmung-2.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-2.jpg" alt="Hände streuen essbare Blüten auf einen Biskuitkuchen" loading="lazy"></picture></figure>
+        <figure class="reveal"><picture><source srcset="bilder/stimmung-3.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-3.jpg" alt="Festlich gedeckter Tisch mit Kuchen und Filzdeko" loading="lazy"></picture></figure>
+        <figure class="reveal"><picture><source srcset="bilder/stimmung-4.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-4.jpg" alt="Cremige Glasur mit gepressten Blüten und Filzfasern" loading="lazy"></picture></figure>
+        <figure class="reveal"><picture><source srcset="bilder/stimmung-5.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-5.jpg" alt="Kuchen auf Holzständer mit Wildblumen in einer Vase" loading="lazy"></picture></figure>
+        <figure class="reveal"><picture><source srcset="bilder/stimmung-6.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-6.jpg" alt="Kuchen mit Feigen im warmen Abendlicht" loading="lazy"></picture></figure>
+        <figure class="reveal"><picture><source srcset="bilder/stimmung-7.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-7.jpg" alt="Kuchenstück mit Creme, Beeren und einer Blüte" loading="lazy"></picture></figure>
+        <figure class="reveal"><picture><source srcset="bilder/stimmung-8.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-8.jpg" alt="Halb angeschnittener Kuchen mit essbaren Blüten" loading="lazy"></picture></figure>
       </div>
       <p class="gallery-note">Stimmungsbilder, mit KI erstellt. Die echten Arbeiten folgen.</p>
     </div>
@@ -254,27 +307,83 @@
     els.forEach(el => el.classList.add('in'));
   }
 
-  // Galerie: Tippen öffnet ein Bild groß, Tippen oder Escape schließt es
-  document.querySelectorAll('.gallery img').forEach(img => {
+  // Gestaffelt: Geschwister in Raster und Galerie kommen nacheinander
+  document.querySelectorAll('.grid3, .gallery').forEach(g => [...g.children].forEach((k, i) => {
+    k.style.setProperty('--i', i % 4);
+    k.addEventListener('transitionend', () => k.style.setProperty('--i', 0), { once: true });
+  }));
+
+  // Kopf: Schatten beim Scrollen, am Handy beim Runterscrollen ausblenden
+  const kopf = document.querySelector('header');
+  let letzteY = 0;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    kopf.classList.toggle('schatten', y > 8);
+    kopf.classList.toggle('weg', innerWidth <= 560 && y > 120 && y > letzteY);
+    letzteY = y;
+  }, { passive: true });
+
+  // Aktiver Bereich in der Navigation
+  const links = [...document.querySelectorAll('nav a')];
+  if ('IntersectionObserver' in window) {
+    const nio = new IntersectionObserver((es) => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('aktiv', a.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(a => { const z = document.querySelector(a.getAttribute('href')); if (z) nio.observe(z); });
+  }
+
+  // Galerie: Tippen öffnet ein Bild groß; Pfeile, Wischen oder Pfeiltasten blättern; Tippen daneben oder Escape schließt
+  const bilder = [...document.querySelectorAll('.gallery img')];
+  bilder.forEach((img, start) => {
     img.addEventListener('click', () => {
+      let n = start;
+      const vorher = document.activeElement;
       const box = document.createElement('div');
       box.className = 'lightbox';
       box.setAttribute('role', 'dialog');
-      box.setAttribute('aria-label', img.alt || 'Bild');
+      box.setAttribute('aria-modal', 'true');
       const big = document.createElement('img');
-      big.src = img.src;
-      big.alt = img.alt;
-      const zu = document.createElement('button');
-      zu.type = 'button';
-      zu.setAttribute('aria-label', 'Schließen');
-      zu.textContent = '✕';
-      const schliesse = () => { box.remove(); document.removeEventListener('keydown', esc); };
-      const esc = (e) => { if (e.key === 'Escape') schliesse(); };
-      box.addEventListener('click', schliesse);
-      zu.addEventListener('click', (e) => { e.stopPropagation(); schliesse(); });
-      document.addEventListener('keydown', esc);
-      box.append(big, zu);
+      const zahl = document.createElement('div');
+      zahl.className = 'lb-zahl';
+      const knopf = (text, label, klasse) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = text; b.className = klasse || '';
+        b.setAttribute('aria-label', label);
+        return b;
+      };
+      const zu = knopf('✕', 'Schließen');
+      const zurueck = knopf('‹', 'Vorheriges Bild', 'lb-pfeil lb-zurueck');
+      const vor = knopf('›', 'Nächstes Bild', 'lb-pfeil lb-vor');
+      const zeige = (i) => {
+        n = (i + bilder.length) % bilder.length;
+        const b = bilder[n];
+        big.src = b.currentSrc || b.src; big.alt = b.alt;
+        big.style.animation = 'none'; void big.offsetWidth; big.style.animation = '';
+        box.setAttribute('aria-label', b.alt || 'Bild');
+        zahl.textContent = (n + 1) + ' / ' + bilder.length;
+      };
+      const schliesse = () => { box.remove(); document.removeEventListener('keydown', taste); if (vorher) vorher.focus && vorher.focus(); };
+      const taste = (e) => {
+        if (e.key === 'Escape') schliesse();
+        else if (e.key === 'ArrowRight') zeige(n + 1);
+        else if (e.key === 'ArrowLeft') zeige(n - 1);
+      };
+      box.addEventListener('click', (e) => { if (e.target === box) schliesse(); });
+      big.addEventListener('click', schliesse);
+      zu.addEventListener('click', schliesse);
+      zurueck.addEventListener('click', () => zeige(n - 1));
+      vor.addEventListener('click', () => zeige(n + 1));
+      let x0 = null;
+      box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 50) zeige(n + (dx < 0 ? 1 : -1));
+      });
+      document.addEventListener('keydown', taste);
+      box.append(big, zurueck, vor, zu, zahl);
       document.body.append(box);
+      zeige(start);
       zu.focus();
     });
   });
