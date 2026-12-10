@@ -11,6 +11,17 @@
 <title>Lougenuss – Kuchen mit Herz, Blüten und Filz</title>
 <meta name="description" content="Lougenuss: Mit Herz gebackene Kuchen, mit Blüten geschmückt und mit Filzdetails zum Leben erweckt. Ein persönliches Kunstwerk für deinen Anlass.">
 <meta name="theme-color" content="#FBF6EE">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Lougenuss">
+<meta property="og:title" content="Lougenuss – Kuchen mit Herz, Blüten und Filz">
+<meta property="og:description" content="Mit Herz gebacken, mit Blüten geschmückt und mit Filzdetails zum Leben erweckt. Ein persönliches Kunstwerk für deinen Anlass.">
+<meta property="og:url" content="https://wildner-visuals.github.io/lougenuss/">
+<meta property="og:image" content="https://wildner-visuals.github.io/lougenuss/bilder/teilen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kuchen mit roten und korallenfarbenen Blüten, daneben eine Filzfigur">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23EADBC6'/%3E%3Ctext x='50' y='62' font-size='42' text-anchor='middle' fill='%236B4F3A'%3EL%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="bilder/stimmung-1.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -156,6 +167,12 @@ nav a.aktiv{color:var(--red)}
 .reveal{transition-delay:calc(var(--i,0) * 90ms)}
 .gallery figure{position:relative}
 .gallery figure::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(107,79,58,.12);pointer-events:none}
+
+/* ---- Durchgang 2: Symbole der Angebotskarten im Blütenkreis ---- */
+.card .icon{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,var(--blush) 70%);box-shadow:0 0 0 6px rgba(232,201,190,.35);font-size:30px;margin-bottom:20px;transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
+.card.reveal .icon{transform:scale(.6) rotate(-12deg)}
+.card.reveal.in .icon{transform:none;transition-delay:calc(var(--i,0) * 90ms + .2s)}
+@media (hover:hover){.card:hover .icon{transform:rotate(8deg) scale(1.06)}}
 /* Leuchtkasten mit Blättern */
 .lightbox{animation:lb-rein .25s ease-out;touch-action:pan-y}
 .lightbox img{animation:lb-bild .3s cubic-bezier(.2,.8,.2,1);user-select:none;-webkit-user-drag:none}
