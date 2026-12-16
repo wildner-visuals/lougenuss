@@ -31,7 +31,7 @@
   :root{
     --sand:#EADBC6; --cream:#FBF6EE; --brown:#6B4F3A; --ink:#3B2E24;
     --blush:#E8C9BE; --sage:#A3A989; --line:#C9B39A;
-    --red:#8E2E26; --coral:#D9714F; --glow:#F2B66B;
+    --red:#8E2E26; --coral:#D9714F; --glow:#F2B66B; --coral-text:#8F3E20;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -67,7 +67,7 @@
   /* Abschnitte */
   section{padding:96px 0}
   .head{text-align:center;margin-bottom:56px}
-  .head .eyebrow{color:var(--coral)}
+  .head .eyebrow{color:var(--coral-text)}
   .head h2{font-size:clamp(38px,5vw,60px);color:var(--red);margin-top:10px}
 
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -260,7 +260,7 @@ nav a.aktiv{color:var(--red)}
     <div class="mood-grid">
       <picture><source srcset="bilder/stimmung-6.webp" type="image/webp"><img src="bilder/stimmung-6.jpg" alt="Kuchen mit Feigen und Wildblumen im warmen Abendlicht" loading="lazy" width="800" height="1000"></picture>
       <div class="mood-text reveal">
-        <div class="eyebrow" style="color:var(--coral)">Stimmung</div>
+        <div class="eyebrow" style="color:var(--coral-text)">Stimmung</div>
         <h2>Ein Kuchen, der den <em>Raum</em> füllt.</h2>
         <p>Warmes Licht, kräftige Farben und ein Stück Wildnis auf dem Tisch. Genau so soll sich dein Anlass anfühlen.</p>
         <p>Mut zur Farbe, Liebe zum Detail.</p>
@@ -290,7 +290,7 @@ nav a.aktiv{color:var(--red)}
 
   <section class="about" id="ueber">
     <div class="wrap reveal">
-      <div class="eyebrow" style="color:var(--coral)">Über mich</div>
+      <div class="eyebrow" style="color:var(--coral-text)">Über mich</div>
       <h2>Hinter Lougenuss</h2>
       <p>Jeder Auftrag ist ein persönliches Kunstwerk, das zu deinem Anlass passt.</p>
     </div>
