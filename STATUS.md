@@ -1,0 +1,28 @@
+# Status: Lougenuss (Website)
+
+Live: https://wildner-visuals.github.io/lougenuss/ · Reine Seite aus HTML, CSS und etwas JavaScript, kein Service Worker, kein Server.
+
+## Stand 17. Dezember 2026
+**Neu**
+- Anfrage-Formular (`anfrage.js`): baut aus den Angaben eine fertige Nachricht zum Kopieren, dazu der Weg zum Instagram-Profil. Warum: Es gibt keine Mailadresse, Anfragen laufen über Instagram.
+- Das Formular sendet und speichert nichts. `form-action 'none'` in den Sicherheitsregeln der Seite und `method="dialog"` verhindern ein Absenden auch dann, wenn das Skript ausfällt.
+- Feldlängen sind so begrenzt, dass die Nachricht unter 1000 Zeichen bleibt. Warum: Längere Nachrichten passen bei Instagram nicht in eine.
+- Häufige Fragen und Ablauf in drei Schritten. Inhalt nur aus den AGB und der Seite. Zur Vorlaufzeit steht keine Zahl, weil keine festgelegt ist. Bei Allergenen gibt es bewusst keine Zusage.
+
+**Behoben**
+- PC: Bild und Text im Stimmungsteil standen versetzt untereinander, weil `<source>` eine Rasterzelle belegte.
+- Vier Bildbeschreibungen passten nicht zum Bild.
+- Galerie ging nicht per Tastatur auf, und der Fokus konnte das große Bild verlassen. Jetzt Knöpfe und `<dialog>`.
+- AGB: Tippfehler „haste“ statt „hafte“, falsche Schrift.
+- Ohne Skript blieben Abschnitte unsichtbar. Schwacher Kontrast bei „Raum“, zu kleine Tippflächen im Menü.
+- Ziehen zum Aktualisieren hätte ein begonnenes Formular geleert, es ist dann aus.
+
+**Gestaltung**
+- Gelb-Orange und Rosa durch die vorhandenen Markenfarben Sand und Creme ersetzt, Emojis durch Bildausschnitte. Neues Symbol: Blüte mit L.
+- Galerie mit fünf Bildern statt acht, weil zwei schon groß auf der Seite stehen. Ein Bild mit Herzen ist nicht mehr eingebunden, die Datei bleibt in `bilder/`.
+
+## Offen
+- Impressum und Datenschutzhinweis fehlen.
+- Schriften kommen von Google Fonts. Besser wären Schriftdateien im eigenen Ordner.
+- Echte Fotos, Text zu „Über mich“, übliche Vorlaufzeit, Abholort, Liefergebiet.
+- Bei Änderungen an `seite.js` oder `anfrage.js` die Zahl hinter `?v=` in `index.html` erhöhen.
