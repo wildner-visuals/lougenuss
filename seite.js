@@ -54,4 +54,10 @@
     x0 = null;
     if (Math.abs(dx) > 50) zeige(n + (dx < 0 ? 1 : -1));
   });
+  // Kein Datum in der Vergangenheit anbieten
+  const datum = document.getElementById('datum');
+  if (datum) { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); datum.min = d.toISOString().slice(0, 10); }
+  // Auf dem Handy ein schwebender Knopf zur Anfrage, sobald man gescrollt hat
+  const cta = document.getElementById('cta-schwebe');
+  if (cta) addEventListener('scroll', () => cta.classList.toggle('an', scrollY > 600), { passive: true });
 })();

@@ -251,6 +251,9 @@ body:has(.lightbox[open]){overflow:hidden}
   .fragen details p{padding-right:10px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
+.cta-schwebe { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 40; text-align: center; padding: 14px; border-radius: 999px; background: var(--red, #8E2E26); color: #fff; text-decoration: none; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.2); transform: translateY(140%); transition: transform .3s ease; }
+.cta-schwebe.an { transform: none; }
+@media (min-width: 900px) { .cta-schwebe { display: none; } }
 </style>
 <script src="seite.js?v=1" defer></script>
 <script src="anfrage.js?v=1" defer></script>
@@ -492,5 +495,6 @@ body:has(.lightbox[open]){overflow:hidden}
 </dialog>
 <button type="button" id="nach-oben" aria-label="Nach oben" hidden style="position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border:0;border-radius:50%;background:#6B4F3A;color:#FBF6EE;font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer">↑</button>
 <script src="nach-oben.js"></script>
+<a class="cta-schwebe" id="cta-schwebe" href="#anfrage">Anfrage stellen</a>
 </body>
 </html>
