@@ -1,5 +1,10 @@
 // Bewegung, Navigation und Galerie der Startseite. Das Anfrage-Formular steht in anfrage.js.
 (function () {
+  // Beim Neuladen nicht die alte Scroll-Stelle wiederherstellen: Die Seite startet oben,
+  // außer die Adresse nennt einen Abschnitt (#angebot usw.).
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) scrollTo({ top: 0, behavior: 'instant' });
+
   const beobachten = 'IntersectionObserver' in window;
   if (beobachten) {
     // Erst hier ausblenden: Ohne Skript bleibt der Inhalt sichtbar
