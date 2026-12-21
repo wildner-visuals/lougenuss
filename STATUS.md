@@ -6,6 +6,7 @@
 - Darstellung: Der Kuchen taucht aus der Unschärfe in die Schärfe auf, danach schreibt sich „Lougenuss“ von links nach rechts (einschließlich Schnörkel am Ende), darunter „Kuchen mit Herz“. Das Logo bleibt unverändert: Es sind zwei Bereiche derselben Bilddatei, der Endzustand ist pixelgleich zum Original. Die wandernde Stiftlinie ist entfernt, sie gefiel Julius nicht. Der Abgang ist ein weicher Vorhang nach oben, danach blenden Überschrift, Text, Knöpfe und Bild nacheinander ein.
 - Bilder: Das Foto mit der Frau (`stimmung-2`) ist nicht mehr eingebunden, die Datei bleibt in `bilder/`. Neu sind `stimmung-9` (Galerie, Kuchen scharf, Person nur unscharf im Hintergrund) und `stimmung-10` (Karte „Mit Blüten geschmückt“, ohne Person). Beide mit KI erstellt, der Hinweis im Fuß gilt weiter. Warum: Julius wollte keine Person im Vordergrund.
 - Ausgang des Einstiegs: weiches Überblenden über 1,5 Sekunden statt Wischen, die Seite blendet schon darunter ein.
+- Galerie: Das Kuchenstück mit Sekt und Wunderkerze (`stimmung-3`) ist entfernt, die Datei bleibt in `bilder/`. Der Satz „Stimmungsbilder, mit KI erstellt. Die echten Arbeiten folgen.“ unter der Galerie ist entfernt. Das letzte Bild belegt jetzt die ganze Reihe, damit keine Lücke bleibt. Der KI-Hinweis im Fuß steht weiter.
 **Geprüft:** Breiten 360 bis 1280, kein Überlauf, keine Konsolenfehler, keine kaputten Links oder Bilder, AGB-Seite in Ordnung.
 
 ## 21. Dezember 2026: neues Logo
