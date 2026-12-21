@@ -276,6 +276,16 @@ body:has(.lightbox[open]){overflow:hidden}
 .cta-schwebe { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 40; text-align: center; padding: 14px; border-radius: 999px; background: var(--red, #8E2E26); color: #fff; text-decoration: none; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.2); transform: translateY(140%); transition: transform .3s ease; }
 .cta-schwebe.an { transform: none; }
 @media (min-width: 900px) { .cta-schwebe { display: none; } }
+
+/* ---------- Feinschliff 21.12. ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; }
+button { transition: scale .1s ease-out, filter .15s ease-out; }
+button:active:not(:disabled) { scale: .97; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
 </style>
 <script src="seite.js?v=14" defer></script>
 <script src="anfrage.js?v=1" defer></script>

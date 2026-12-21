@@ -45,3 +45,6 @@ Live: https://wildner-visuals.github.io/lougenuss/ · Reine Seite aus HTML, CSS 
 - Schriften kommen von Google Fonts. Besser wären Schriftdateien im eigenen Ordner.
 - Echte Fotos, Text zu „Über mich“, übliche Vorlaufzeit, Abholort, Liefergebiet.
 - Bei Änderungen an `seite.js` oder `anfrage.js` die Zahl hinter `?v=` in `index.html` erhöhen.
+
+## 21.12.2026 Feinschliff-Durchgang
+- Knöpfe reagieren beim Antippen, sauberere Überschriften, sichtbarer Tastaturfokus; wo vorhanden: Support/Account scrollen mit statt zu verdecken, Anmelde-Tor in App-Farbe mit Symbol. Warum: Julius wollte alle Apps schöner und feiner. Geprüft: Mac (headless, erfundene Daten), nicht am iPhone.
