@@ -5,6 +5,21 @@
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (!location.hash) scrollTo({ top: 0, behavior: 'instant' });
 
+  // Einstieg mit dem Logo: einmal pro Besuch, ein Tipp überspringt ihn
+  const einstieg = document.getElementById('intro');
+  if (einstieg) {
+    let gesehen = false;
+    try { gesehen = sessionStorage.getItem('lou-einstieg') === '1'; sessionStorage.setItem('lou-einstieg', '1'); } catch (e) {}
+    if (gesehen) einstieg.remove();
+    else {
+      einstieg.addEventListener('click', () => {
+        einstieg.style.animation = 'intro-aus .4s ease-in forwards';
+        setTimeout(() => einstieg.remove(), 450);
+      });
+      setTimeout(() => einstieg.remove(), 3900);
+    }
+  }
+
   const beobachten = 'IntersectionObserver' in window;
   if (beobachten) {
     // Erst hier ausblenden: Ohne Skript bleibt der Inhalt sichtbar

@@ -1,5 +1,15 @@
 # Status: Lougenuss (Website)
 
+## 21. Dezember 2026: neues Logo
+**Neu**
+- Logo aus dem Bild von Julius (Kuchen mit Familienfiguren, Schrift „Lougenuss“) als `bilder/logo.png` mit transparentem Hintergrund. Es steht oben links im Kopf und unten im Fuß.
+- Einstieg: Beim ersten Aufruf je Sitzung zeichnet sich das Logo von oben nach unten, dann gibt es die Seite frei. Ein Tipp überspringt es. Bei reduzierter Bewegung entfällt er. Die Animation liegt in `index.html` (CSS) und `seite.js`.
+- Symbole (Favicon, Apple-Touch-Icon, 192 und 512) zeigen das Logo auf Creme. Das alte Blüten-Symbol ist entfernt.
+- Die AGB-Seite hat das Logo als Rückweg-Knopf.
+
+**Warum:** Julius hat das Logo vorgegeben. Das Blüten-Symbol mit L war nur ein Ersatz.
+**Offen:** Das Teilen-Bild (`bilder/teilen.jpg`) zeigt noch kein Logo.
+
 Live: https://wildner-visuals.github.io/lougenuss/ · Reine Seite aus HTML, CSS und etwas JavaScript, kein Service Worker, kein Server.
 
 ## Stand 17. Dezember 2026

@@ -56,8 +56,18 @@ header{background:var(--cream);position:sticky;top:0;z-index:10;border-bottom:1p
 header.schatten{box-shadow:0 6px 24px rgba(59,46,36,.08)}
 header.weg:not(:focus-within){transform:translateY(-100%)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px;max-width:none}
-.brand{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:30px;color:var(--red);text-decoration:none;display:flex;align-items:center;gap:8px;min-height:44px}
-.brand svg{width:24px;height:24px;color:var(--coral)}
+.brand{display:flex;align-items:center;text-decoration:none;min-height:44px}
+.brand img{height:88px;width:auto;margin:-8px 0}
+.fuss-logo{height:110px;width:auto;margin:0 auto 14px;opacity:.9}
+
+/* Einstieg: Das Logo zeichnet sich von oben nach unten, dann gibt es die Seite frei */
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--cream);animation:intro-aus .6s ease-in 2.7s forwards}
+.intro img{width:min(250px,60vw);height:auto;--p:0%;-webkit-mask-image:linear-gradient(to bottom,#000 calc(var(--p) - 16%),transparent var(--p));mask-image:linear-gradient(to bottom,#000 calc(var(--p) - 16%),transparent var(--p));animation:intro-zeichnen 1.9s cubic-bezier(.45,.05,.25,1) .2s both,intro-heben 2.2s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes intro-zeichnen{from{--p:0%}to{--p:116%}}
+@keyframes intro-heben{from{transform:translateY(14px) scale(.97)}to{transform:none}}
+@keyframes intro-aus{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
 nav{display:flex;gap:26px;align-items:center}
 nav a{position:relative;white-space:nowrap;display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px;color:var(--ink)}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s ease-out}
@@ -232,7 +242,7 @@ body:has(.lightbox[open]){overflow:hidden}
 @media (max-width:560px){
   .wrap{padding:0 18px}
   header .wrap{min-height:60px}
-  .brand{font-size:25px;gap:5px}.brand svg{width:20px;height:20px}
+  .brand img{height:70px;margin:-6px 0}
   nav{gap:20px}
   nav a[href="#angebot"]{display:none}
   nav a{font-size:16px}
@@ -255,18 +265,16 @@ body:has(.lightbox[open]){overflow:hidden}
 .cta-schwebe.an { transform: none; }
 @media (min-width: 900px) { .cta-schwebe { display: none; } }
 </style>
-<script src="seite.js?v=2" defer></script>
+<script src="seite.js?v=3" defer></script>
 <script src="anfrage.js?v=1" defer></script>
 <script src="ziehen.js" defer></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="blume" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="6" r="4.2"/><circle cx="17.7" cy="10.1" r="4.2"/><circle cx="15.5" cy="16.9" r="4.2"/><circle cx="8.5" cy="16.9" r="4.2"/><circle cx="6.3" cy="10.1" r="4.2"/></g><circle cx="12" cy="12" r="2.6" fill="#FBF6EE"/></symbol>
-</svg>
+<div class="intro" id="intro" aria-hidden="true"><img src="bilder/logo.png" alt="" width="629" height="846"></div>
 <a class="sprung" href="#kontakt">Direkt zur Anfrage</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#blume"/></svg>Lougenuss</a>
+    <a class="brand" href="#top"><img src="bilder/logo.png" alt="Lougenuss" width="629" height="846"></a>
     <nav aria-label="Hauptmenü">
       <a href="#angebot">Angebot</a>
       <a href="#galerie">Galerie</a>
@@ -481,7 +489,8 @@ body:has(.lightbox[open]){overflow:hidden}
 
 <footer>
   <div class="wrap">
-    <p>Lougenuss · <a href="https://www.instagram.com/lougenuss/" target="_blank" rel="noopener">Instagram</a> · <a href="agb.html">AGB</a></p>
+    <img class="fuss-logo" src="bilder/logo.png" alt="Lougenuss" width="629" height="846" loading="lazy">
+    <p>Lougenuss ·<a href="https://www.instagram.com/lougenuss/" target="_blank" rel="noopener">Instagram</a> · <a href="agb.html">AGB</a></p>
     <p>Alle Bilder auf dieser Seite sind mit KI erstellte Stimmungsbilder.</p>
   </div>
 </footer>
