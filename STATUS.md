@@ -3,7 +3,7 @@
 ## 21. Dezember 2026: Einstieg überarbeitet
 **Neu**
 - Der Einstieg läuft bei jedem Aufruf und jedem Neuladen neu. Nicht beim Zurück-Gehen, nicht beim Zurückkehren von der AGB-Seite und nicht bei reduzierter Bewegung. Ein Tipp überspringt ihn. Warum: Julius wollte die Animation auch nach dem Neuladen sehen.
-- Darstellung: Das Logo (unverändert) erscheint erst als blasse Skizze und füllt sich von oben nach unten mit Tusche. Eine feine Stiftlinie läuft mit. Darunter „Kuchen mit Herz“. Der Abgang ist ein weicher Vorhang nach oben, danach blenden Überschrift, Text, Knöpfe und Bild nacheinander ein.
+- Darstellung: Das Logo (unverändert) taucht weich auf: von oben nach unten mit breiter Weichkante, die Unschärfe löst sich dabei. Die wandernde Stiftlinie ist wieder entfernt, sie gefiel Julius nicht. Darunter „Kuchen mit Herz“. Der Abgang ist ein weicher Vorhang nach oben, danach blenden Überschrift, Text, Knöpfe und Bild nacheinander ein.
 **Geprüft:** Breiten 360 bis 1280, kein Überlauf, keine Konsolenfehler, keine kaputten Links oder Bilder, AGB-Seite in Ordnung.
 
 ## 21. Dezember 2026: neues Logo
