@@ -21,8 +21,9 @@
         einstieg.style.animation = 'intro-aus .5s ease-in forwards';
         setTimeout(weg, 550);
       });
-      setTimeout(() => einstieg.classList.add('geht'), 3250);
-      setTimeout(weg, 4300);
+      setTimeout(() => einstieg.classList.add('geht'), 3300);
+      setTimeout(() => html.classList.remove('wartet'), 3600);
+      setTimeout(weg, 4900);
     }
   }
   addEventListener('pageshow', e => { if (e.persisted && einstieg) einstieg.remove(); });

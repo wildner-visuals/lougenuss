@@ -4,6 +4,8 @@
 **Neu**
 - Der Einstieg läuft bei jedem Aufruf und jedem Neuladen neu. Nicht beim Zurück-Gehen, nicht beim Zurückkehren von der AGB-Seite und nicht bei reduzierter Bewegung. Ein Tipp überspringt ihn. Warum: Julius wollte die Animation auch nach dem Neuladen sehen.
 - Darstellung: Der Kuchen taucht aus der Unschärfe in die Schärfe auf, danach schreibt sich „Lougenuss“ von links nach rechts (einschließlich Schnörkel am Ende), darunter „Kuchen mit Herz“. Das Logo bleibt unverändert: Es sind zwei Bereiche derselben Bilddatei, der Endzustand ist pixelgleich zum Original. Die wandernde Stiftlinie ist entfernt, sie gefiel Julius nicht. Der Abgang ist ein weicher Vorhang nach oben, danach blenden Überschrift, Text, Knöpfe und Bild nacheinander ein.
+- Bilder: Das Foto mit der Frau (`stimmung-2`) ist nicht mehr eingebunden, die Datei bleibt in `bilder/`. Neu sind `stimmung-9` (Galerie, Kuchen scharf, Person nur unscharf im Hintergrund) und `stimmung-10` (Karte „Mit Blüten geschmückt“, ohne Person). Beide mit KI erstellt, der Hinweis im Fuß gilt weiter. Warum: Julius wollte keine Person im Vordergrund.
+- Ausgang des Einstiegs: weiches Überblenden über 1,5 Sekunden statt Wischen, die Seite blendet schon darunter ein.
 **Geprüft:** Breiten 360 bis 1280, kein Überlauf, keine Konsolenfehler, keine kaputten Links oder Bilder, AGB-Seite in Ordnung.
 
 ## 21. Dezember 2026: neues Logo

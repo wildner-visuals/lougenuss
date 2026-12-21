@@ -62,7 +62,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 
 /* Einstieg: Das Logo zeichnet sich von oben nach unten, dann gibt es die Seite frei */
 @property --q{syntax:'<percentage>';inherits:true;initial-value:0%}
-.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;align-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,#fffaf2 0,var(--cream) 55%,#f3e8d6 100%);animation:intro-aus .9s cubic-bezier(.7,0,.2,1) 3.3s forwards}
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;align-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,#fffaf2 0,var(--cream) 55%,#f3e8d6 100%);animation:intro-aus 1.5s cubic-bezier(.4,0,.2,1) 3.3s forwards}
 .intro-zeichen{position:relative;width:min(250px,60vw);aspect-ratio:629/846;--q:0%;animation:intro-schreiben 1.7s cubic-bezier(.45,.1,.3,1) 1.25s both}
 .intro-zeichen img{position:absolute;inset:0;width:100%;height:100%}
 .intro-zeichen .kuchen{clip-path:polygon(0 0,100% 0,100% 72%,62% 72%,62% 77%,24% 77%,24% 65.6%,0 65.6%);animation:intro-scharf 1.9s cubic-bezier(.3,.6,.3,1) .2s both}
@@ -71,10 +71,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 @keyframes intro-schreiben{from{--q:0%}to{--q:116%}}
 @keyframes intro-scharf{from{opacity:0;filter:blur(9px);transform:scale(.97)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes intro-satz{from{opacity:0;letter-spacing:.3em}to{opacity:.85;letter-spacing:.14em}}
-@keyframes intro-aus{50%{opacity:1}to{opacity:0;clip-path:inset(0 0 100% 0);visibility:hidden}}
-@keyframes intro-zu{to{opacity:0;transform:scale(1.06) translateY(-10px);filter:blur(5px)}}
+@keyframes intro-aus{to{opacity:0;visibility:hidden}}
+@keyframes intro-zu{to{opacity:0;transform:scale(1.035);filter:blur(4px)}}
 .intro.geht .intro-zeichen{position:relative;width:min(250px,60vw);--p:0%;animation:intro-zeichnen 2.2s cubic-bezier(.4,0,.2,1) .2s both,intro-heben 2.6s cubic-bezier(.2,.8,.2,1) .2s both,intro-scharf 1.8s ease-out .2s both}
-.intro.geht .intro-satz{animation:intro-zu .5s ease-in both}
+.intro.geht .intro-satz{animation:intro-zu 1s ease-in-out both}
 @keyframes text-rein{from{opacity:0;transform:translateY(22px)}}
 .hero h1,.hero .lead,.hero .knoepfe{animation:text-rein .9s cubic-bezier(.2,.8,.2,1) both}
 .hero .lead{animation-delay:.12s}.hero .knoepfe{animation-delay:.24s}
@@ -122,7 +122,7 @@ section{padding:88px 0}
 .motiv{overflow:hidden;margin:-34px -30px 24px;aspect-ratio:4/3}
 .motiv img{width:100%;height:100%;object-fit:cover}
 .motiv.anschnitt img{object-position:50% 70%;transform:scale(1.25);transform-origin:80% 60%}
-.motiv.blueten img{object-position:50% 78%;transform:scale(1.35);transform-origin:55% 75%}
+.motiv.blueten img{object-position:50% 20%;transform:scale(1.15);transform-origin:50% 25%}
 .motiv.filz img{object-position:0 75%;transform:scale(1.4);transform-origin:0 45%}
 .card h3{font-size:30px;margin-bottom:10px;color:var(--red)}
 
@@ -277,7 +277,7 @@ body:has(.lightbox[open]){overflow:hidden}
 .cta-schwebe.an { transform: none; }
 @media (min-width: 900px) { .cta-schwebe { display: none; } }
 </style>
-<script src="seite.js?v=8" defer></script>
+<script src="seite.js?v=9" defer></script>
 <script src="anfrage.js?v=1" defer></script>
 <script src="ziehen.js" defer></script>
 </head>
@@ -328,7 +328,7 @@ body:has(.lightbox[open]){overflow:hidden}
           <p>Jeder Kuchen wird für deinen Anlass von Hand gebacken, passend zu deinem Geschmack und deiner Gästeanzahl.</p>
         </div>
         <div class="card reveal">
-          <div class="motiv blueten"><picture><source srcset="bilder/stimmung-2.webp" type="image/webp"><img src="bilder/stimmung-2.jpg" alt="" loading="lazy" width="800" height="1000"></picture></div>
+          <div class="motiv blueten"><picture><source srcset="bilder/stimmung-10.webp" type="image/webp"><img src="bilder/stimmung-10.jpg" alt="" loading="lazy" width="800" height="1000"></picture></div>
           <h3>Mit Blüten geschmückt</h3>
           <p>Essbare und zarte Blüten machen jeden Kuchen zu einem kleinen Stück Natur auf dem Tisch.</p>
         </div>
@@ -357,7 +357,7 @@ body:has(.lightbox[open]){overflow:hidden}
         <h2>Zum Anschauen und Verlieben</h2>
       </div>
       <div class="gallery">
-        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Hände legen essbare Blüten auf einen Biskuitkuchen mit Erdbeeren"><picture><source srcset="bilder/stimmung-2.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-2.jpg" alt="Hände legen essbare Blüten auf einen Biskuitkuchen mit Erdbeeren" loading="lazy"></picture></button>
+        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Biskuitkuchen mit Erdbeeren, Creme und essbaren Blüten, dahinter eine unscharfe Gestalt"><picture><source srcset="bilder/stimmung-9.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-9.jpg" alt="Biskuitkuchen mit Erdbeeren, Creme und essbaren Blüten, dahinter eine unscharfe Gestalt" loading="lazy"></picture></button>
         <button type="button" class="bild reveal" aria-label="Bild vergrößern: Angeschnittener dunkelroter Kuchen mit heller Creme und Blüten"><picture><source srcset="bilder/stimmung-8.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-8.jpg" alt="Angeschnittener dunkelroter Kuchen mit heller Creme und Blüten" loading="lazy"></picture></button>
         <button type="button" class="bild reveal" aria-label="Bild vergrößern: Kuchen mit roten und korallenfarbenen Blüten, daneben eine Filzfigur"><picture><source srcset="bilder/stimmung-1.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-1.jpg" alt="Kuchen mit roten und korallenfarbenen Blüten, daneben eine Filzfigur" loading="lazy"></picture></button>
         <button type="button" class="bild reveal" aria-label="Bild vergrößern: Kuchenstück mit Creme, Beeren und einer Blüte"><picture><source srcset="bilder/stimmung-3.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-3.jpg" alt="Kuchenstück mit Creme, Beeren und einer Blüte" loading="lazy"></picture></button>
