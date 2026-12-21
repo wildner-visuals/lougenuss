@@ -5,20 +5,27 @@
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (!location.hash) scrollTo({ top: 0, behavior: 'instant' });
 
-  // Einstieg mit dem Logo: einmal pro Besuch, ein Tipp überspringt ihn
+  // Einstieg mit dem Logo: bei jedem Aufruf und jedem Neuladen, ein Tipp überspringt ihn.
+  // Nicht beim Zurück-Gehen (Verlauf) und nicht, wenn man von einer eigenen Unterseite zurückkommt.
   const einstieg = document.getElementById('intro');
   if (einstieg) {
-    let gesehen = false;
-    try { gesehen = sessionStorage.getItem('lou-einstieg') === '1'; sessionStorage.setItem('lou-einstieg', '1'); } catch (e) {}
-    if (gesehen) einstieg.remove();
+    const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+    const intern = nav === 'navigate' && document.referrer.startsWith(location.origin);
+    if (nav === 'back_forward' || intern || matchMedia('(prefers-reduced-motion: reduce)').matches) einstieg.remove();
     else {
+      const html = document.documentElement;
+      html.classList.add('wartet');
+      let fertig = false;
+      const weg = () => { if (fertig) return; fertig = true; einstieg.remove(); html.classList.remove('wartet'); };
       einstieg.addEventListener('click', () => {
-        einstieg.style.animation = 'intro-aus .4s ease-in forwards';
-        setTimeout(() => einstieg.remove(), 450);
+        einstieg.style.animation = 'intro-aus .5s ease-in forwards';
+        setTimeout(weg, 550);
       });
-      setTimeout(() => einstieg.remove(), 3900);
+      setTimeout(() => einstieg.classList.add('geht'), 2900);
+      setTimeout(weg, 3950);
     }
   }
+  addEventListener('pageshow', e => { if (e.persisted && einstieg) einstieg.remove(); });
 
   const beobachten = 'IntersectionObserver' in window;
   if (beobachten) {

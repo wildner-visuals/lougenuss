@@ -61,12 +61,28 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 .fuss-logo{height:110px;width:auto;margin:0 auto 14px;opacity:.9}
 
 /* Einstieg: Das Logo zeichnet sich von oben nach unten, dann gibt es die Seite frei */
-@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
-.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--cream);animation:intro-aus .6s ease-in 2.7s forwards}
-.intro img{width:min(250px,60vw);height:auto;--p:0%;-webkit-mask-image:linear-gradient(to bottom,#000 calc(var(--p) - 16%),transparent var(--p));mask-image:linear-gradient(to bottom,#000 calc(var(--p) - 16%),transparent var(--p));animation:intro-zeichnen 1.9s cubic-bezier(.45,.05,.25,1) .2s both,intro-heben 2.2s cubic-bezier(.2,.8,.2,1) .2s both}
-@keyframes intro-zeichnen{from{--p:0%}to{--p:116%}}
-@keyframes intro-heben{from{transform:translateY(14px) scale(.97)}to{transform:none}}
-@keyframes intro-aus{to{opacity:0;visibility:hidden}}
+@property --p{syntax:'<percentage>';inherits:true;initial-value:0%}
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;align-content:center;gap:22px;background:radial-gradient(ellipse at 50% 42%,#fffaf2 0,var(--cream) 55%,#f3e8d6 100%);animation:intro-aus .9s cubic-bezier(.7,0,.2,1) 3s forwards}
+.intro-zeichen{position:relative;width:min(250px,60vw);--p:0%;animation:intro-zeichnen 2s cubic-bezier(.45,.05,.25,1) .25s both,intro-heben 2.4s cubic-bezier(.2,.8,.2,1) .25s both}
+.intro-zeichen img{width:100%;height:auto;grid-area:1/1}
+.intro-zeichen .skizze{position:absolute;inset:0;opacity:.16;filter:blur(.4px);animation:intro-skizze 1s ease-out both}
+.intro-zeichen .tusche{position:relative;-webkit-mask-image:linear-gradient(to bottom,#000 calc(var(--p) - 18%),transparent var(--p));mask-image:linear-gradient(to bottom,#000 calc(var(--p) - 18%),transparent var(--p))}
+.intro-zeichen::after{content:"";position:absolute;left:-14%;right:-14%;top:calc(var(--p) - 9%);height:1px;background:linear-gradient(90deg,transparent,var(--coral) 50%,transparent);box-shadow:0 0 14px 1px rgba(217,113,79,.35);opacity:0;animation:intro-stift 2s ease-in-out .25s both}
+.intro-satz{margin-top:6px;font:italic 400 clamp(18px,4.6vw,22px)/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;color:var(--brown);text-align:center;animation:intro-satz 1s ease-out 2s both}
+@keyframes intro-zeichnen{from{--p:0%}to{--p:118%}}
+@keyframes intro-heben{from{transform:translateY(16px) scale(.96)}to{transform:none}}
+@keyframes intro-skizze{from{opacity:0}}
+@keyframes intro-stift{0%{opacity:0}12%{opacity:1}88%{opacity:1}100%{opacity:0}}
+@keyframes intro-satz{from{opacity:0;letter-spacing:.3em}to{opacity:.85;letter-spacing:.14em}}
+@keyframes intro-aus{50%{opacity:1}to{opacity:0;clip-path:inset(0 0 100% 0);visibility:hidden}}
+@keyframes intro-zu{to{opacity:0;transform:scale(1.06) translateY(-10px);filter:blur(5px)}}
+.intro-zeichen,.intro-satz{animation-fill-mode:both}
+.intro.geht .intro-zeichen{animation:intro-zu .7s ease-in both}
+.intro.geht .intro-satz{animation:intro-zu .5s ease-in both}
+@keyframes text-rein{from{opacity:0;transform:translateY(22px)}}
+.hero h1,.hero .lead,.hero .knoepfe{animation:text-rein .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .lead{animation-delay:.12s}.hero .knoepfe{animation-delay:.24s}
+.wartet .hero h1,.wartet .hero .lead,.wartet .hero .knoepfe,.wartet .hero-img img{animation:none;opacity:0}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
 nav{display:flex;gap:26px;align-items:center}
 nav a{position:relative;white-space:nowrap;display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px;color:var(--ink)}
@@ -265,12 +281,12 @@ body:has(.lightbox[open]){overflow:hidden}
 .cta-schwebe.an { transform: none; }
 @media (min-width: 900px) { .cta-schwebe { display: none; } }
 </style>
-<script src="seite.js?v=3" defer></script>
+<script src="seite.js?v=6" defer></script>
 <script src="anfrage.js?v=1" defer></script>
 <script src="ziehen.js" defer></script>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true"><img src="bilder/logo.png" alt="" width="629" height="846"></div>
+<div class="intro" id="intro" aria-hidden="true"><div class="intro-zeichen"><img class="skizze" src="bilder/logo.png" alt="" width="629" height="846"><img class="tusche" src="bilder/logo.png" alt="" width="629" height="846"></div><p class="intro-satz">Kuchen mit Herz</p></div>
 <a class="sprung" href="#kontakt">Direkt zur Anfrage</a>
 <header>
   <div class="wrap">
