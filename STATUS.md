@@ -1,5 +1,10 @@
 # Status: Lougenuss (Website)
 
+## 22. Dezember 2026: echte Arbeiten in der Galerie
+- Galerie zeigt jetzt Lous 11 Fotos und 2 Videos (per WhatsApp, „Für die Website“). Die vier KI-Stimmungsbilder sind aus der Galerie raus, oben und in den Karten stehen sie noch. Warum: echte Arbeiten statt Platzhalter.
+- Freigestellt auf warmem Hintergrund: unruhige Fotos (`torte-03, 05, 06, 10`) mit rembg/birefnet-general-lite, Innenhof-Video (`film-1`) mit der Mac-Freistellung (Vision), ohne Ton. Fotos vor hellem Stoff blieben wie sie sind.
+- Offen: Wimpelkette im Innenhof-Video fehlt größtenteils, stellenweise Reste vom Hintergrund hinter den Figuren. Auf der rosa Torte sind Namen lesbar.
+
 ## 22. Dezember 2026: tiefe Prüfung
 - Behoben: Im Einstieg verschwanden Kuchen und Schriftzug nach gut 3 Sekunden schlagartig (Reste der alten Zeichen-Animation). Jetzt bleiben sie, bis alles weich ausblendet.
 - Behoben: Am Handy lag der Nach-oben-Pfeil auf „Anfrage stellen“. Der Pfeil rückt jetzt darüber, und der Knopf verschwindet beim Formular und Fuß, damit er nichts verdeckt.

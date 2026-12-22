@@ -137,6 +137,8 @@ section{padding:88px 0}
 .gallery .bild:last-child:nth-child(even){grid-column:span 2}
 .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .gallery .bild:nth-child(1) img{position:absolute;inset:0}
+.gallery .film{border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--sand)}
+.gallery video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
 @media (hover:hover){.gallery .bild:hover img{transform:scale(1.04)}}
 
 /* Ablauf */
@@ -285,7 +287,7 @@ button:active:not(:disabled) { scale: .97; }
 @media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
 </style>
-<script src="seite.js?v=15" defer></script>
+<script src="seite.js?v=16" defer></script>
 <script src="anfrage.js?v=2" defer></script>
 <script src="ziehen.js" defer></script>
 </head>
@@ -365,10 +367,19 @@ button:active:not(:disabled) { scale: .97; }
         <h2>Zum Anschauen und Verlieben</h2>
       </div>
       <div class="gallery">
-        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Biskuitkuchen mit Erdbeeren, Creme und essbaren Blüten, dahinter eine unscharfe Gestalt"><picture><source srcset="bilder/stimmung-9.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-9.jpg" alt="Biskuitkuchen mit Erdbeeren, Creme und essbaren Blüten, dahinter eine unscharfe Gestalt" loading="lazy"></picture></button>
-        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Angeschnittener dunkelroter Kuchen mit heller Creme und Blüten"><picture><source srcset="bilder/stimmung-8.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-8.jpg" alt="Angeschnittener dunkelroter Kuchen mit heller Creme und Blüten" loading="lazy"></picture></button>
-        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Kuchen mit roten und korallenfarbenen Blüten, daneben eine Filzfigur"><picture><source srcset="bilder/stimmung-1.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-1.jpg" alt="Kuchen mit roten und korallenfarbenen Blüten, daneben eine Filzfigur" loading="lazy"></picture></button>
-        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Geburtstagskuchen aus Filz mit Bär, Hase, Fuchs und Eichhörnchen"><picture><source srcset="bilder/stimmung-7.webp" type="image/webp"><img width="800" height="1000" src="bilder/stimmung-7.jpg" alt="Geburtstagskuchen aus Filz mit Bär, Hase, Fuchs und Eichhörnchen" loading="lazy"></picture></button>
+        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Weiße Etagentorte mit Kräuterkranz und gefilzter Familie auf einer Holzscheibe"><picture><source srcset="bilder/torte-07.webp" type="image/webp"><img width="960" height="1200" src="bilder/torte-07.jpg" alt="Weiße Etagentorte mit Kräuterkranz und gefilzter Familie auf einer Holzscheibe" loading="lazy"></picture></button>
+        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Cremetorte mit Gänseblümchen, Schriftzug „Oh Boy“ und gefilzter Figur auf einem Holzbrett"><picture><source srcset="bilder/torte-06.webp" type="image/webp"><img width="960" height="1200" src="bilder/torte-06.jpg" alt="Cremetorte mit Gänseblümchen, Schriftzug „Oh Boy“ und gefilzter Figur auf einem Holzbrett" loading="lazy"></picture></button>
+        <figure class="film reveal"><video src="bilder/film-2.mp4" poster="bilder/film-2.jpg" width="720" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Video: Rosa Torte mit Holzwimpeln, Schleierkraut und kleiner Figur" tabindex="0"></video></figure>
+        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Torte mit Erdbeeren, Schleierkraut und Schriftzug „Zwei“"><picture><source srcset="bilder/torte-10.webp" type="image/webp"><img width="960" height="1200" src="bilder/torte-10.jpg" alt="Torte mit Erdbeeren, Schleierkraut und Schriftzug „Zwei“" loading="lazy"></picture></button>
+        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Vierstöckige weiße Torte mit Blüten und gefilzter Familie"><picture><source srcset="bilder/torte-02.webp" type="image/webp"><img width="960" height="1200" src="bilder/torte-02.jpg" alt="Vierstöckige weiße Torte mit Blüten und gefilzter Familie" loading="lazy"></picture></button>
+        <figure class="film reveal"><video src="bilder/film-1.mp4" poster="bilder/film-1.jpg" width="720" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Video: Flacher Schokoladenkuchen mit zwei gefilzten Mädchen und Wimpelkette, dazu ein geschmückter Korb zur Einschulung" tabindex="0"></video></figure>
+        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Cremetorte mit „Oh Boy“-Schriftzug, Schleierkraut und gefilzter Figur"><picture><source srcset="bilder/torte-03.webp" type="image/webp"><img width="960" height="1200" src="bilder/torte-03.jpg" alt="Cremetorte mit „Oh Boy“-Schriftzug, Schleierkraut und gefilzter Figur" loading="lazy"></picture></button>
+        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Gefilzte Familie auf einer weißen Torte mit Kräuterkranz"><picture><source srcset="bilder/torte-09.webp" type="image/webp"><img width="960" height="1200" src="bilder/torte-09.jpg" alt="Gefilzte Familie auf einer weißen Torte mit Kräuterkranz" loading="lazy"></picture></button>
+        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Rosa Geburtstagstorte mit Wimpel und Schleierkraut auf einer Tortenplatte"><picture><source srcset="bilder/torte-11.webp" type="image/webp"><img width="960" height="1200" src="bilder/torte-11.jpg" alt="Rosa Geburtstagstorte mit Wimpel und Schleierkraut auf einer Tortenplatte" loading="lazy"></picture></button>
+        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Weiße Torte mit Schleierkraut aus der Nähe"><picture><source srcset="bilder/torte-01.webp" type="image/webp"><img width="960" height="1200" src="bilder/torte-01.jpg" alt="Weiße Torte mit Schleierkraut aus der Nähe" loading="lazy"></picture></button>
+        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Cremetorte mit Gänseblümchenkranz und „Oh Boy“-Schriftzug"><picture><source srcset="bilder/torte-05.webp" type="image/webp"><img width="960" height="1200" src="bilder/torte-05.jpg" alt="Cremetorte mit Gänseblümchenkranz und „Oh Boy“-Schriftzug" loading="lazy"></picture></button>
+        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Gefilzte Familie als Tortenfigur aus der Nähe"><picture><source srcset="bilder/torte-04.webp" type="image/webp"><img width="960" height="1200" src="bilder/torte-04.jpg" alt="Gefilzte Familie als Tortenfigur aus der Nähe" loading="lazy"></picture></button>
+        <button type="button" class="bild reveal" aria-label="Bild vergrößern: Etagentorte mit Familienfigur vor hellem Stoff"><picture><source srcset="bilder/torte-08.webp" type="image/webp"><img width="960" height="1200" src="bilder/torte-08.jpg" alt="Etagentorte mit Familienfigur vor hellem Stoff" loading="lazy"></picture></button>
       </div>
     </div>
   </section>

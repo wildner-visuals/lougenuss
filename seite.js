@@ -81,6 +81,14 @@
     x0 = null;
     if (Math.abs(dx) > 50) zeige(n + (dx < 0 ? 1 : -1));
   });
+  // Videos laufen stumm von selbst; Antippen oder Enter hält an. Bei "weniger Bewegung" stehen sie still.
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.gallery video').forEach(v => {
+    if (ruhig) { v.autoplay = false; v.pause(); }
+    const um = () => v.paused ? v.play() : v.pause();
+    v.addEventListener('click', um);
+    v.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); um(); } });
+  });
   // Kein Datum in der Vergangenheit anbieten
   const datum = document.getElementById('datum');
   if (datum) { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); datum.min = d.toISOString().slice(0, 10); }
