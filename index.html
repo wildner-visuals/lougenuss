@@ -72,9 +72,6 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 @keyframes intro-scharf{from{opacity:0;filter:blur(9px);transform:scale(.97)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes intro-satz{from{opacity:0;letter-spacing:.3em}to{opacity:.85;letter-spacing:.14em}}
 @keyframes intro-aus{to{opacity:0;visibility:hidden}}
-@keyframes intro-zu{to{opacity:0;transform:scale(1.035);filter:blur(4px)}}
-.intro.geht .intro-zeichen{position:relative;width:min(250px,60vw);--p:0%;animation:intro-zeichnen 2.2s cubic-bezier(.4,0,.2,1) .2s both,intro-heben 2.6s cubic-bezier(.2,.8,.2,1) .2s both,intro-scharf 1.8s ease-out .2s both}
-.intro.geht .intro-satz{animation:intro-zu 1s ease-in-out both}
 @keyframes text-rein{from{opacity:0;transform:translateY(22px)}}
 .hero h1,.hero .lead,.hero .knoepfe{animation:text-rein .9s cubic-bezier(.2,.8,.2,1) both}
 .hero .lead{animation-delay:.12s}.hero .knoepfe{animation-delay:.24s}
@@ -273,8 +270,9 @@ body:has(.lightbox[open]){overflow:hidden}
   .fragen details p{padding-right:10px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
-.cta-schwebe { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 40; text-align: center; padding: 14px; border-radius: 999px; background: var(--red, #8E2E26); color: #fff; text-decoration: none; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.2); transform: translateY(140%); transition: transform .3s ease; }
-.cta-schwebe.an { transform: none; }
+.cta-schwebe { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 40; text-align: center; padding: 14px; border-radius: 999px; background: var(--red, #8E2E26); color: #fff; text-decoration: none; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.2); transform: translateY(140%); visibility: hidden; transition: transform .3s ease, visibility 0s .3s; }
+.cta-schwebe.an { transform: none; visibility: visible; transition: transform .3s ease; }
+@media (max-width: 899px) { body:has(.cta-schwebe.an) #nach-oben { bottom: calc(84px + env(safe-area-inset-bottom)) !important; } }
 @media (min-width: 900px) { .cta-schwebe { display: none; } }
 
 /* ---------- Feinschliff 21.12. ---------- */
@@ -287,8 +285,8 @@ button:active:not(:disabled) { scale: .97; }
 @media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
 </style>
-<script src="seite.js?v=14" defer></script>
-<script src="anfrage.js?v=1" defer></script>
+<script src="seite.js?v=15" defer></script>
+<script src="anfrage.js?v=2" defer></script>
 <script src="ziehen.js" defer></script>
 </head>
 <body>
@@ -498,6 +496,7 @@ button:active:not(:disabled) { scale: .97; }
           <textarea id="text" readonly rows="12" aria-label="Fertige Nachricht"></textarea>
           <div class="knoepfe">
             <button type="button" class="btn rot" id="kopieren">Text kopieren</button>
+            <button type="button" class="btn rand" id="teilen" hidden>Teilen</button>
             <a class="btn rand" href="https://www.instagram.com/lougenuss/" target="_blank" rel="noopener">Instagram öffnen</a>
           </div>
           <p class="stand" id="stand" role="status"></p>

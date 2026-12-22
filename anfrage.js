@@ -131,6 +131,14 @@
     $('stand').textContent = ok ? 'Kopiert. Jetzt auf Instagram einfügen.' : 'Kopieren ging nicht automatisch. Der Text ist markiert, kopiere ihn bitte von Hand.';
   });
 
+  // Teilen-Menü des Geräts: erst auf Tipp, die Seite selbst sendet weiterhin nichts
+  if (navigator.share) {
+    $('teilen').hidden = false;
+    $('teilen').addEventListener('click', async () => {
+      try { await navigator.share({ text: $('text').value }); } catch (e) { /* abgebrochen */ }
+    });
+  }
+
   // Ziehen zum Aktualisieren würde ein begonnenes Formular leeren
   addEventListener('touchstart', e => { if (geaendert && !e.target.closest('.lightbox')) e.stopPropagation(); }, { capture: true, passive: true });
 

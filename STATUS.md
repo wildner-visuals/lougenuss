@@ -1,5 +1,11 @@
 # Status: Lougenuss (Website)
 
+## 22. Dezember 2026: tiefe Prüfung
+- Behoben: Im Einstieg verschwanden Kuchen und Schriftzug nach gut 3 Sekunden schlagartig (Reste der alten Zeichen-Animation). Jetzt bleiben sie, bis alles weich ausblendet.
+- Behoben: Am Handy lag der Nach-oben-Pfeil auf „Anfrage stellen“. Der Pfeil rückt jetzt darüber, und der Knopf verschwindet beim Formular und Fuß, damit er nichts verdeckt.
+- Neu: Knopf „Teilen“ bei der fertigen Nachricht (nur wenn das Gerät ein Teilen-Menü hat). Warum: ein Schritt weniger bis Instagram. Die Seite sendet weiterhin selbst nichts.
+- AGB-Seite hat eine Beschreibung für Suchmaschinen; der Rechtstext ist unverändert.
+
 ## 21. Dezember 2026: Einstieg überarbeitet
 **Neu**
 - Der Einstieg läuft bei jedem Aufruf und jedem Neuladen neu. Nicht beim Zurück-Gehen, nicht beim Zurückkehren von der AGB-Seite und nicht bei reduzierter Bewegung. Ein Tipp überspringt ihn. Warum: Julius wollte die Animation auch nach dem Neuladen sehen.

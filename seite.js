@@ -21,7 +21,6 @@
         einstieg.style.animation = 'intro-aus .5s ease-in forwards';
         setTimeout(weg, 550);
       });
-      setTimeout(() => einstieg.classList.add('geht'), 3300);
       setTimeout(() => html.classList.remove('wartet'), 3600);
       setTimeout(weg, 4900);
     }
@@ -87,5 +86,11 @@
   if (datum) { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); datum.min = d.toISOString().slice(0, 10); }
   // Auf dem Handy ein schwebender Knopf zur Anfrage, sobald man gescrollt hat
   const cta = document.getElementById('cta-schwebe');
-  if (cta) addEventListener('scroll', () => cta.classList.toggle('an', scrollY > 600), { passive: true });
+  if (cta) {
+    // Beim Formular und darunter verschwindet er, sonst verdeckt er Felder und Fußzeile
+    const ziel = document.getElementById('kontakt');
+    const stellen = () => cta.classList.toggle('an', scrollY > 600 && ziel.getBoundingClientRect().top > innerHeight * 0.7);
+    addEventListener('scroll', stellen, { passive: true });
+    stellen();
+  }
 })();
