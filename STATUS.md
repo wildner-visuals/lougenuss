@@ -1,5 +1,10 @@
 # Status: Lougenuss (Website)
 
+## 22. Dezember 2026: Freistellung neu (zweiter Durchgang)
+- Fotos `torte-03, 05, 06, 10`: freigestellt mit rembg/birefnet-general, gezeichnete helle Tortenplatte darunter, Holzbrett entfernt, Blütenkranz (05, 06) aus freigestellten Blütenbüscheln neu gelegt. Bei 05 und 06 stammt der rechte Schleierkrautzweig aus dem Foto zu torte-03 (gleiche Torte). Warum: Julius fand Kanten und Brettreste unsauber.
+- Video `film-1`: Wimpelkette vollständig, Brett ganz, Hintergrund weich und hell statt hart ausgeschnitten. Modell birefnet-general für Figuren und Wimpel (Wimpel aus dem oberen Bildausschnitt), Mac-Vision für Brett und Kuchen. Warum: Julius wollte das Video deutlich besser.
+- Werkzeuge lagen im Sitzungs-Zwischenordner und sind nicht dauerhaft gespeichert.
+
 ## 22. Dezember 2026: echte Arbeiten in der Galerie
 - Galerie zeigt jetzt Lous 11 Fotos und 2 Videos (per WhatsApp, „Für die Website“). Die vier KI-Stimmungsbilder sind aus der Galerie raus, oben und in den Karten stehen sie noch. Warum: echte Arbeiten statt Platzhalter.
 - Freigestellt auf warmem Hintergrund: unruhige Fotos (`torte-03, 05, 06, 10`) mit rembg/birefnet-general-lite, Innenhof-Video (`film-1`) mit der Mac-Freistellung (Vision), ohne Ton. Fotos vor hellem Stoff blieben wie sie sind.
