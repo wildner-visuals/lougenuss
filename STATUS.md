@@ -1,5 +1,9 @@
 # Status: Lougenuss (Website)
 
+## 22. Dezember 2026: torte-03 auf Holztisch
+- `torte-03` steht jetzt auf einem erzeugten Holztisch vor unscharfer Holzwand statt auf der Tortenplatte. Warum: Julius fand die Freistellung vor hellem Hintergrund nicht gut genug; der warme dunkle Ton passt zum Originalfoto.
+- Stand: „ausreichend okay, erstmal“. Über Video und die anderen Fotos entscheidet Lou nach dem Ansehen.
+
 ## 22. Dezember 2026: Freistellung neu (zweiter Durchgang)
 - Fotos `torte-03, 05, 06, 10`: freigestellt mit rembg/birefnet-general, gezeichnete helle Tortenplatte darunter, Holzbrett entfernt, Blütenkranz (05, 06) aus freigestellten Blütenbüscheln neu gelegt. Bei 05 und 06 stammt der rechte Schleierkrautzweig aus dem Foto zu torte-03 (gleiche Torte). Warum: Julius fand Kanten und Brettreste unsauber.
 - Video `film-1`: Wimpelkette vollständig, Brett ganz, Hintergrund weich und hell statt hart ausgeschnitten. Modell birefnet-general für Figuren und Wimpel (Wimpel aus dem oberen Bildausschnitt), Mac-Vision für Brett und Kuchen. Warum: Julius wollte das Video deutlich besser.
