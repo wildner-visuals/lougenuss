@@ -80,10 +80,20 @@
     }
   }
 
+  // Fortschritt: sagt in Worten, was noch fehlt
+  function zeigeWeg() {
+    const n = Object.keys(pruefe()).length, e = $('weg-text');
+    const satz = n ? `Noch ${n} ${n === 1 ? 'Angabe' : 'Angaben'}, dann ist deine Nachricht fertig` : 'Alles da, du kannst die Nachricht erstellen';
+    $('weg-i').style.transform = `scaleX(${(3 - n) / 3})`;
+    if (e.textContent === satz) return;
+    if (geaendert && window.Feinschliff) Feinschliff.textWechsel(e, satz); else e.textContent = satz;
+  }
+
   let geaendert = false, versucht = false;
   function beiEingabe() {
     geaendert = true;
     stelleDar();
+    zeigeWeg();
     if (!versucht) return;
     const f = pruefe();
     zeigeFehler(f);
@@ -120,7 +130,7 @@
   });
 
   $('kopieren').addEventListener('click', async () => {
-    const t = $('text');
+    const t = $('text'), ring = window.Feinschliff ? Feinschliff.ring($('kopieren')) : null;
     let ok = false;
     try { await navigator.clipboard.writeText(t.value); ok = true; }
     catch (e) {
@@ -128,6 +138,7 @@
       try { ok = document.execCommand('copy'); } catch (e2) { /* dann von Hand, der Text ist markiert */ }
       if (ok) $('kopieren').focus();
     }
+    if (ring) ok ? ring.haken(700) : ring.fehler();
     $('stand').textContent = ok ? 'Kopiert. Jetzt auf Instagram einfügen.' : 'Kopieren ging nicht automatisch. Der Text ist markiert, kopiere ihn bitte von Hand.';
   });
 
@@ -144,4 +155,5 @@
 
   $('datum').min = tag(0);
   stelleDar();
+  zeigeWeg();
 })();

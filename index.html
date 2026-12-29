@@ -33,7 +33,7 @@
 <style>
 :root{
   --sand:#EADBC6; --cream:#FBF6EE; --brown:#6B4F3A; --ink:#3B2E24;
-  --line:#C9B39A; --feld:#94785E; --red:#8E2E26; --tief:#6F211B; --coral:#D9714F; --coral-text:#8F3E20;
+  --line:rgba(140,98,54,.42); --accent:var(--red); --feld:#94785E; --red:#8E2E26; --tief:#6F211B; --coral:#D9714F; --coral-text:#8F3E20;
   --muted:#6B4F3A; /* Farbe des Hinweises aus ziehen.js */
   --blatt:26px 26px 6px 26px;
 }
@@ -200,6 +200,13 @@ section{padding:88px 0}
 .abschluss p{font-size:16px;color:var(--brown)}
 .ergebnis{background:var(--sand);border-radius:var(--blatt);padding:30px;scroll-margin-top:90px}
 .ergebnis h3:focus{outline:none}
+.weg-stand{color:var(--brown);font-weight:500}
+.weg-balken{display:block;height:4px;margin-top:8px;border-radius:2px;background:var(--line);overflow:hidden}
+.weg-balken i{display:block;height:100%;border-radius:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s ease-out}
+.fertig-haken{width:52px;height:52px;margin-bottom:8px;fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fertig-haken *{stroke-dasharray:1;animation:haken-zieht .4s ease-out both}.fertig-haken path{animation-delay:.32s;animation-duration:.26s}
+@keyframes haken-zieht{from{stroke-dashoffset:1;opacity:0}20%{opacity:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.fertig-haken *{animation:none}.weg-balken i{transition:none}}
 .ergebnis h3{font-size:32px;color:var(--red);margin-bottom:8px}
 .ergebnis textarea{background:var(--cream)!important;margin:16px 0!important}
 .ergebnis .knoepfe{display:flex;flex-wrap:wrap;gap:12px}
@@ -289,7 +296,8 @@ button:active:not(:disabled) { scale: .97; }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
 </style>
 <script src="seite.js?v=16" defer></script>
-<script src="anfrage.js?v=2" defer></script>
+<script src="feinschliff.js" data-ohne="staffeln,druecken,schatten,rand" defer></script>
+<script src="anfrage.js?v=3" defer></script>
 <script src="ziehen.js" defer></script>
 </head>
 <body>
@@ -497,12 +505,14 @@ button:active:not(:disabled) { scale: .97; }
           <input id="name" maxlength="40">
         </div>
 
+        <div class="breit weg-stand"><span id="weg-text"></span><span class="weg-balken" aria-hidden="true"><i id="weg-i"></i></span></div>
         <div class="breit abschluss">
           <button class="btn rot">Nachricht erstellen</button>
           <p>Das Formular sendet nichts ab und speichert nichts. Deine Angaben bleiben auf deinem Gerät, bis du die Nachricht selbst verschickst.</p>
         </div>
 
         <div class="breit ergebnis" id="ergebnis" hidden>
+          <svg class="fertig-haken" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1" transform="rotate(-90 12 12)"/><path d="M7.4 12.5l3.1 3.1 6.1-6.7" pathLength="1"/></svg>
           <h3 id="fertig" tabindex="-1">Deine Nachricht ist fertig</h3>
           <p>Kopiere den Text, öffne mein Profil, tippe auf „Nachricht“ und füge ihn dort ein.</p>
           <textarea id="text" readonly rows="12" aria-label="Fertige Nachricht"></textarea>
@@ -535,6 +545,6 @@ button:active:not(:disabled) { scale: .97; }
 <button type="button" id="nach-oben" aria-label="Nach oben" hidden style="position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border:0;border-radius:50%;background:#6B4F3A;color:#FBF6EE;font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer">↑</button>
 <script src="nach-oben.js"></script>
 <a class="cta-schwebe" id="cta-schwebe" href="#anfrage">Anfrage stellen</a>
-<script src="szene.js" data-szene="blueten" data-farben="--coral,--line,#A3A989" defer></script>
+<script src="szene.js" data-szene="blueten" data-farben="--coral,#C9B39A,#A3A989" defer></script>
 </body>
 </html>

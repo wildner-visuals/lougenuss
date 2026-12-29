@@ -1,3 +1,8 @@
+## 29.12.2026: Design-Runde
+- Anfrage-Formular sagt, wie viele Angaben fehlen, mit Balken. Fertige Nachricht mit gezeichnetem Haken, „Text kopieren“ mit Ring und Haken. Warum: Fortschritt und ein schöner Abschluss machen das Formular leichter.
+- `--line` ist halbtransparent, `szene.js` bekommt darum den festen Farbwert. Rechtstexte unverändert.
+- Geprüft: Mac (headless Chrome, 390 px, erfundene Daten, Schreibzugriffe gesperrt), keine JS-Fehler. Offen: nicht am iPhone geprüft.
+
 ## 22.12.2026 abends: Lebender Hintergrund
 - Neu: `szene.js` (gemeinsamer Baustein aus `_gemeinsam`), Motiv: Blüten und Puderzucker. Warum: Julius wollte alle Apps und Websites schöner, mit Animation im Hintergrund; jede soll ein eigenes, passendes Motiv haben.
 - 30 Bilder pro Sekunde, Pause beim Scrollen und im Hintergrund, Standbild bei „Bewegung reduzieren“. Warum: Akku und Lesbarkeit.
