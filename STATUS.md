@@ -1,3 +1,8 @@
+## 02.01.2027: Anfrage über WhatsApp
+- „Anfrage senden“ öffnet WhatsApp mit Lous Nummer und einem Fließtext aus den Angaben. Die Nummer steht auch unter dem Formular. Kopieren und Teilen bleiben als Ersatz. Warum: Julius wollte, dass man nur noch auf Senden tippen muss.
+- Ersetzt den bisherigen Weg über Instagram im Formular.
+- Offen: Datenschutzhinweis muss WhatsApp nennen; nicht am iPhone geprüft.
+
 ## 29.12.2026: Design-Runde
 - Anfrage-Formular sagt, wie viele Angaben fehlen, mit Balken. Fertige Nachricht mit gezeichnetem Haken, „Text kopieren“ mit Ring und Haken. Warum: Fortschritt und ein schöner Abschluss machen das Formular leichter.
 - `--line` ist halbtransparent, `szene.js` bekommt darum den festen Farbwert. Rechtstexte unverändert.

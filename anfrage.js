@@ -1,7 +1,8 @@
-// Anfrage-Formular: baut aus den Angaben einen Text zum Kopieren.
-// Es sendet nichts und speichert nichts, auch nicht im Browser.
+// Anfrage-Formular: baut aus den Angaben einen Fließtext und öffnet damit den WhatsApp-Chat.
+// Es speichert nichts. Abgeschickt wird die Nachricht erst in WhatsApp.
 (function () {
   const $ = id => document.getElementById(id);
+  const WHATSAPP = 'https://wa.me/4915735164168?text=';
   const form = $('anfrage');
   const gewaehlt = name => [...form.querySelectorAll(`[name=${name}]:checked`)].map(e => e.value);
   // Lokales Datum, nicht toISOString(): das liefert nach Mitternacht noch den Vortag
@@ -42,29 +43,34 @@
     }
   }
 
+  const satzEnde = s => /[.!?…)]$/.test(s) ? s : s + '.';
+
   function baue() {
     const anlass = gewaehlt('anlass')[0];
-    const datum = $('datumOffen').checked ? 'steht noch nicht fest'
-      : new Date($('datum').value + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const offen = $('datumOffen').checked;
+    const datum = offen ? '' : new Date($('datum').value + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const wann = offen ? '' : ' am ' + datum;
+    const n = +$('personen').value;
+    const fuer = ' für ' + (n === 1 ? 'eine Person' : 'etwa ' + n + ' Personen');
+    const artikel = { Geburtstag: 'einen Geburtstag', Hochzeit: 'eine Hochzeit', Taufe: 'eine Taufe', Familienfest: 'ein Familienfest' };
     const dazu = gewaehlt('dazu').join(' und ');
     const ort = zeile($('ort').value);
     const lieferung = gewaehlt('uebergabe')[0] === 'Lieferung';
-    const wuensche = absatz($('wuensche').value);
+    const wuensche = zeile($('wuensche').value);
+    const allergien = zeile($('allergien').value);
     const name = zeile($('name').value);
-    return [
-      'Hallo Lougenuss,',
+    const text = [
       'ich möchte unverbindlich einen Kuchen anfragen.',
-      '',
-      'Anlass: ' + (anlass === 'anderer' ? zeile($('anlassText').value) : anlass),
-      'Wunschdatum: ' + datum,
-      'Personen: ' + (+$('personen').value),
-      dazu ? 'Dazu: ' + dazu : null,
-      wuensche ? 'Geschmack und Wünsche: ' + wuensche : null,
-      'Allergien: ' + (absatz($('allergien').value) || 'keine Angabe'),
-      lieferung ? 'Lieferung, falls möglich' + (ort ? ': ' + ort : '') : 'Abholung',
-      '',
-      'Viele Grüße' + (name ? '\n' + name : '')
-    ].filter(z => z !== null).join('\n');
+      anlass === 'anderer'
+        ? 'Der Anlass ist: ' + satzEnde(zeile($('anlassText').value)) + ' Der Kuchen soll' + fuer + ' reichen' + (offen ? '.' : ', und zwar' + wann + '.')
+        : 'Er ist für ' + artikel[anlass] + wann + ' gedacht und soll' + fuer + ' reichen.',
+      offen ? 'Der Termin steht noch nicht fest.' : '',
+      dazu ? 'Dazu hätte ich gern ' + dazu + '.' : '',
+      wuensche ? 'Zu Geschmack und Wünschen: ' + satzEnde(wuensche) : '',
+      allergien ? 'Wichtig bei Allergien: ' + satzEnde(allergien) : 'Zu Allergien habe ich keine Angabe.',
+      lieferung ? 'Wenn möglich, hätte ich gern eine Lieferung' + (ort ? ' (Ort: ' + ort + ')' : '') + '.' : 'Ich würde den Kuchen abholen.'
+    ].filter(Boolean).join(' ');
+    return ['Hallo Lougenuss,', text, '', 'Viele Grüße' + (name ? '\n' + name : '')].join('\n');
   }
 
   function stelleDar() {
@@ -83,7 +89,7 @@
   // Fortschritt: sagt in Worten, was noch fehlt
   function zeigeWeg() {
     const n = Object.keys(pruefe()).length, e = $('weg-text');
-    const satz = n ? `Noch ${n} ${n === 1 ? 'Angabe' : 'Angaben'}, dann ist deine Nachricht fertig` : 'Alles da, du kannst die Nachricht erstellen';
+    const satz = n ? `Noch ${n} ${n === 1 ? 'Angabe' : 'Angaben'}, dann kannst du senden` : 'Alles da, du kannst die Anfrage senden';
     $('weg-i').style.transform = `scaleX(${(3 - n) / 3})`;
     if (e.textContent === satz) return;
     if (geaendert && window.Feinschliff) Feinschliff.textWechsel(e, satz); else e.textContent = satz;
@@ -109,6 +115,7 @@
     t.value = baue();
     t.style.height = 'auto';
     t.style.height = t.scrollHeight + 4 + 'px';
+    $('whatsapp').href = WHATSAPP + encodeURIComponent(t.value);
   }
 
   form.addEventListener('submit', e => {
@@ -127,6 +134,8 @@
     setzeText();
     $('fertig').focus({ preventScroll: true });
     $('ergebnis').scrollIntoView({ block: 'start' });
+    // Direkt beim Tippen öffnen, sonst blockt der Browser das Fenster; der Knopf darunter ist der Ersatz
+    window.open($('whatsapp').href, '_blank', 'noopener');
   });
 
   $('kopieren').addEventListener('click', async () => {
@@ -139,7 +148,7 @@
       if (ok) $('kopieren').focus();
     }
     if (ring) ok ? ring.haken(700) : ring.fehler();
-    $('stand').textContent = ok ? 'Kopiert. Jetzt auf Instagram einfügen.' : 'Kopieren ging nicht automatisch. Der Text ist markiert, kopiere ihn bitte von Hand.';
+    $('stand').textContent = ok ? 'Kopiert.' : 'Kopieren ging nicht automatisch. Der Text ist markiert, kopiere ihn bitte von Hand.';
   });
 
   // Teilen-Menü des Geräts: erst auf Tipp, die Seite selbst sendet weiterhin nichts

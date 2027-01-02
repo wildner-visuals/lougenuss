@@ -198,6 +198,8 @@ section{padding:88px 0}
 .abschluss{display:flex;align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:28px}
 .abschluss .btn{flex:none}
 .abschluss p{font-size:16px;color:var(--brown)}
+.nummer{text-align:center;font-weight:500;font-size:17px}
+.nummer a{color:var(--red);display:inline-block;padding:10px 4px}
 .ergebnis{background:var(--sand);border-radius:var(--blatt);padding:30px;scroll-margin-top:90px}
 .ergebnis h3:focus{outline:none}
 .weg-stand{color:var(--brown);font-weight:500}
@@ -297,7 +299,7 @@ button:active:not(:disabled) { scale: .97; }
 </style>
 <script src="seite.js?v=16" defer></script>
 <script src="feinschliff.js" data-ohne="staffeln,druecken,schatten,rand" defer></script>
-<script src="anfrage.js?v=3" defer></script>
+<script src="anfrage.js?v=4" defer></script>
 <script src="ziehen.js" defer></script>
 </head>
 <body>
@@ -439,7 +441,7 @@ button:active:not(:disabled) { scale: .97; }
     <div class="wrap">
       <div class="head">
         <h2>Erzähl mir von deinem Anlass</h2>
-        <p>Aus deinen Angaben entsteht eine fertige Nachricht, die du mir auf Instagram schickst. Du kannst mir auch <a href="https://www.instagram.com/lougenuss/" target="_blank" rel="noopener">direkt schreiben</a>.</p>
+        <p>Aus deinen Angaben entsteht eine fertige Nachricht, die du mir über WhatsApp schickst. Du kannst mir auch <a href="https://wa.me/4915735164168" target="_blank" rel="noopener">direkt schreiben</a>.</p>
       </div>
       <form class="formular" id="anfrage" method="dialog" novalidate autocomplete="off">
         <fieldset class="breit" id="f-anlass" aria-describedby="e-anlass">
@@ -507,22 +509,24 @@ button:active:not(:disabled) { scale: .97; }
 
         <div class="breit weg-stand"><span id="weg-text"></span><span class="weg-balken" aria-hidden="true"><i id="weg-i"></i></span></div>
         <div class="breit abschluss">
-          <button class="btn rot">Nachricht erstellen</button>
-          <p>Das Formular sendet nichts ab und speichert nichts. Deine Angaben bleiben auf deinem Gerät, bis du die Nachricht selbst verschickst.</p>
+          <button class="btn rot">Anfrage senden</button>
+          <p>„Anfrage senden“ öffnet WhatsApp mit deiner fertigen Nachricht, deine Angaben gehen dabei an WhatsApp. Abgeschickt wird erst, wenn du dort auf Senden tippst. Die Seite speichert nichts.</p>
         </div>
 
         <div class="breit ergebnis" id="ergebnis" hidden>
           <svg class="fertig-haken" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1" transform="rotate(-90 12 12)"/><path d="M7.4 12.5l3.1 3.1 6.1-6.7" pathLength="1"/></svg>
           <h3 id="fertig" tabindex="-1">Deine Nachricht ist fertig</h3>
-          <p>Kopiere den Text, öffne mein Profil, tippe auf „Nachricht“ und füge ihn dort ein.</p>
+          <p>Tippe in WhatsApp auf Senden. Hat sich WhatsApp nicht geöffnet, nimm den Knopf darunter.</p>
           <textarea id="text" readonly rows="12" aria-label="Fertige Nachricht"></textarea>
           <div class="knoepfe">
-            <button type="button" class="btn rot" id="kopieren">Text kopieren</button>
+            <a class="btn rot" id="whatsapp" href="https://wa.me/4915735164168" target="_blank" rel="noopener">WhatsApp öffnen</a>
+            <button type="button" class="btn rand" id="kopieren">Text kopieren</button>
             <button type="button" class="btn rand" id="teilen" hidden>Teilen</button>
-            <a class="btn rand" href="https://www.instagram.com/lougenuss/" target="_blank" rel="noopener">Instagram öffnen</a>
           </div>
           <p class="stand" id="stand" role="status"></p>
         </div>
+
+        <p class="breit nummer">WhatsApp: <a href="https://wa.me/4915735164168" target="_blank" rel="noopener">0157 35164168</a></p>
       </form>
     </div>
   </section>
